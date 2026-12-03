@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,6 +15,55 @@ import {
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 export default function ContactPage() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState({
+    type: "",
+    message: "",
+  });
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = Object.fromEntries(formData.entries());
+
+    setIsSubmitting(true);
+    setFeedback({ type: "", message: "" });
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to send your message.");
+      }
+
+      setFeedback({
+        type: "success",
+        message: result.message,
+      });
+
+      form.reset();
+    } catch (error) {
+      setFeedback({
+        type: "error",
+        message: error.message || "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
   return (
     <main className="overflow-hidden bg-background text-foreground">
       {/* Hero */}
@@ -199,9 +251,8 @@ export default function ContactPage() {
               </h2>
             </div>
 
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid gap-6 sm:grid-cols-2">
-                {/* Name */}
                 <div>
                   <label
                     htmlFor="name"
@@ -209,17 +260,18 @@ export default function ContactPage() {
                   >
                     Your Name
                   </label>
-
                   <input
                     id="name"
                     name="name"
                     type="text"
                     placeholder="Enter your name"
-                    className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none transition-all placeholder:text-primary-400 focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
+                    autoComplete="name"
+                    maxLength={100}
+                    required
+                    className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
                   />
                 </div>
 
-                {/* Email */}
                 <div>
                   <label
                     htmlFor="email"
@@ -227,39 +279,40 @@ export default function ContactPage() {
                   >
                     Email Address
                   </label>
-
                   <input
                     id="email"
                     name="email"
                     type="email"
                     placeholder="you@example.com"
-                    className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none transition-all placeholder:text-primary-400 focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
+                    autoComplete="email"
+                    maxLength={191}
+                    required
+                    className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
                   />
                 </div>
               </div>
 
-              {/* Phone */}
               <div>
                 <label
                   htmlFor="phone"
                   className="mb-2 block text-sm font-medium text-primary-800"
                 >
-                  Phone Number
-                  <span className="ml-1 text-xs font-normal text-primary-400">
+                  Phone Number{" "}
+                  <span className="text-xs font-normal text-primary-400">
                     (Optional)
                   </span>
                 </label>
-
                 <input
                   id="phone"
                   name="phone"
                   type="tel"
                   placeholder="+977 98XXXXXXXX"
-                  className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none transition-all placeholder:text-primary-400 focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
+                  autoComplete="tel"
+                  maxLength={30}
+                  className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
                 />
               </div>
 
-              {/* Subject */}
               <div>
                 <label
                   htmlFor="subject"
@@ -267,12 +320,12 @@ export default function ContactPage() {
                 >
                   Subject
                 </label>
-
                 <select
                   id="subject"
                   name="subject"
                   defaultValue=""
-                  className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none transition-all focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
+                  required
+                  className="w-full rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
                 >
                   <option value="" disabled>
                     What can we help you with?
@@ -285,7 +338,6 @@ export default function ContactPage() {
                 </select>
               </div>
 
-              {/* Message */}
               <div>
                 <label
                   htmlFor="message"
@@ -293,26 +345,38 @@ export default function ContactPage() {
                 >
                   Your Message
                 </label>
-
                 <textarea
                   id="message"
                   name="message"
                   rows={6}
+                  minLength={10}
+                  maxLength={5000}
                   placeholder="Tell us how we can help..."
-                  className="w-full resize-none rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none transition-all placeholder:text-primary-400 focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
+                  required
+                  className="w-full resize-none rounded-sm border border-primary-200 bg-background px-4 py-3.5 text-sm text-primary-900 outline-none focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
                 />
               </div>
 
-              {/* Submit */}
+              {feedback.message && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`rounded-sm p-4 text-sm ${
+                    feedback.type === "success"
+                      ? "bg-green-50 text-green-700"
+                      : "bg-red-50 text-red-700"
+                  }`}
+                >
+                  {feedback.message}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary-700 px-7 py-4 text-sm font-semibold text-white shadow-soft transition-all hover:bg-primary-800 hover:shadow-soft-lg"
+                disabled={isSubmitting}
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary-700 px-7 py-4 text-sm font-semibold text-white shadow-soft transition-all hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message
-                <Send
-                  size={17}
-                  className="transition-transform group-hover:translate-x-1"
-                />
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
 
               <p className="text-center text-xs leading-5 text-primary-500">

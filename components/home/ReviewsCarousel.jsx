@@ -40,7 +40,7 @@ export function ReviewsCarousel({ rating, count, url, reviews }) {
   };
 
   return (
-    <section className="bg-[#fbf6ee] py-14 sm:py-20" aria-label="Google reviews">
+    <section className="bg-[#fbf6ee] py-6 sm:py-8" aria-label="Google reviews">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>

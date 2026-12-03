@@ -822,3 +822,20 @@ model Notification {
 
   @@index([userId])
 }
+
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  email     String   @db.VarChar(191)
+  phone     String?  @db.VarChar(30)
+  subject   String   @db.VarChar(50)
+  message   String   @db.Text
+  status    String   @default("NEW") @db.VarChar(20)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+}
+

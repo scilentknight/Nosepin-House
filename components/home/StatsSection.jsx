@@ -50,7 +50,7 @@ function CountUp({ target, suffix, duration = 1600 }) {
 
 export default function StatsSection() {
   return (
-    <section className="bg-[#fbf6ee] py-12 sm:py-16">
+    <section className="bg-[#fbf6ee] py-6 sm:py-8">
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 px-4 text-center sm:grid-cols-3 sm:gap-6">
         {statsData.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center">

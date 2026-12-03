@@ -217,7 +217,7 @@ export function ProductPurchasePanel({ productId, basePrice, baseCompareAtPrice,
             <span className="text-sm sm:text-base text-gray-400 line-through font-normal">
               {formatPrice(effectiveCompareAtPrice)}
             </span>
-            <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-600">
+            <span className="rounded-full bg-rose-50 px-2.5 py-1 text-sm font-bold text-rose-600">
               {discountPercent ??
                 (discountType === "PERCENTAGE" && discountValue
                     ? Number(discountValue)
@@ -229,7 +229,7 @@ export function ProductPurchasePanel({ productId, basePrice, baseCompareAtPrice,
           </>)}
       </div>
 
-      {onSale && effectiveCompareAtPrice > effectivePrice && (<div className="mt-1 flex items-center gap-2">
+      {/* {onSale && effectiveCompareAtPrice > effectivePrice && (<div className="mt-1 flex items-center gap-2">
           <span className="text-xs font-medium text-rose-600">
             {discountPercent ??
                 (discountType === "PERCENTAGE" && discountValue
@@ -240,7 +240,7 @@ export function ProductPurchasePanel({ productId, basePrice, baseCompareAtPrice,
             % OFF · You save{" "}
             {formatPrice(effectiveCompareAtPrice - effectivePrice)}
           </span>
-        </div>)}
+        </div>)} */}
 
       {/* CUSTOMER DISCOUNT */}
       {customerDiscount !== null && (<div className="mt-2">
@@ -253,7 +253,7 @@ export function ProductPurchasePanel({ productId, basePrice, baseCompareAtPrice,
             VARIANTS
         ====================================================== */}
 
-      {hasVariants && (<div className="mt-5 flex flex-col gap-4">
+      {/* {hasVariants && (<div className="mt-5 flex flex-col gap-4">
           {variantGroups.map((group) => (<div key={group.id}>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {group.name}
@@ -288,7 +288,7 @@ export function ProductPurchasePanel({ productId, basePrice, baseCompareAtPrice,
                     })}
               </div>
             </div>))}
-        </div>)}
+        </div>)} */}
 
       {/* ======================================================
             PURCHASE BOX

@@ -7,7 +7,7 @@ const TRUST_ITEMS = [
 
 export default function WhyNosepin() {
   return (
-    <section className="w-full bg-[#381c19] py-14 text-[#fbf6ee] sm:py-20">
+    <section className="w-full bg-[#381c19] py-14 text-[#fbf6ee] sm:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e7d49a]">
           How we sell

@@ -11,7 +11,7 @@ export function PromoProductColumns({ columns }) {
   if (visible.length === 0) return null;
 
   return (
-    <section className="w-full bg-[#f4eee4] py-14 sm:py-20">
+    <section className="w-full bg-[#f4eee4] py-6 sm:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
           <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#937902]">

@@ -6,7 +6,7 @@ export default function Bestsellers({ products }) {
   if (visibleProducts.length === 0) return null;
 
   return (
-    <section className="w-full bg-[#fbf6ee] py-14 sm:py-20">
+    <section className="w-full bg-[#fbf6ee] py-6 sm:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex items-end justify-between gap-4 border-b border-[#e8ddd2] pb-6">
           <div>
